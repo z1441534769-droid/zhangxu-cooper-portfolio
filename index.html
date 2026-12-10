@@ -339,6 +339,16 @@ main,.nav,footer,section{position:relative;z-index:1}
   .sec-head .en{width:100%;margin-left:0;white-space:nowrap;order:4;margin-top:8px;font-size:10px;letter-spacing:.3em}
   footer{letter-spacing:.06em;font-size:10px;padding:34px 14px;white-space:nowrap}
 }
+ 
+.work-filters{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 clamp(20px,3vw,36px)}
+.work-filters button{background:transparent;border:1px solid var(--line);color:var(--ink);font:inherit;font-size:13px;padding:7px 13px;cursor:pointer}
+.work-filters button[aria-pressed="true"]{color:var(--gold);border-color:var(--gold);background:rgba(201,164,104,.12)}
+.work-filters button:focus-visible,.work:focus-visible{outline:2px solid var(--gold);outline-offset:4px}
+.work{appearance:none;border:0;background:none;color:inherit;font:inherit;padding:0;align-self:start;min-width:0}
+.work[hidden]{display:none}
+.work .thumb,.work .cap,.work .cat,.work .title,.work .sub{display:block}
+.work .thumb img{object-position:center 40%}
+.dl-btn{text-decoration:none;display:inline-block}
 </style>
 </head>
 <body>
@@ -369,7 +379,7 @@ main,.nav,footer,section{position:relative;z-index:1}
     <button class="showreel-btn" id="showreelBtn">
       <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg> PLAY SHOWREEL
     </button>
-    <div class="meta">上海 · 从业 5 年 · 完成项目 10+ · 独立剪辑视频 100+</div>
+    <div class="meta">上海 · 商业广告与短视频剪辑</div>
   </div>
 </header>
 
@@ -377,7 +387,7 @@ main,.nav,footer,section{position:relative;z-index:1}
 <!-- 合作品牌 -->
 <div class="brands" aria-hidden="true">
   <div class="marquee" id="marquee">
-    <span>洛科威 ROCKWOOL</span><span>野兽派 BEAST</span><span>汉斯格雅 HANSGROHE</span><span>江淮 JAC</span><span>滴滴 DIDI</span><span>长城坦克 TANK</span><span>梦洁家纺</span><span>加拿大鹅 CANADA GOOSE</span>
+    <span>洛科威 ROCKWOOL</span><span>野兽派 BEAST</span><span>汉斯格雅 HANSGROHE</span><span>长城坦克 TANK</span><span>梦洁家纺</span><span>加拿大鹅 CANADA GOOSE</span>
   </div>
 </div>
 
@@ -386,37 +396,89 @@ main,.nav,footer,section{position:relative;z-index:1}
   <div class="sec-head reveal">
     <span class="no">01</span><h2>精选作品</h2><span class="en">SELECTED WORK</span>
   </div>
+  <div class="work-filters" role="group" aria-label="筛选作品">
+    <button type="button" data-filter="全部" aria-pressed="true">全部</button>
+    <button type="button" data-filter="汽车宣传片" aria-pressed="false">汽车宣传片</button>
+    <button type="button" data-filter="企业宣传片" aria-pressed="false">企业宣传片</button>
+    <button type="button" data-filter="短剧" aria-pressed="false">短剧</button>
+    <button type="button" data-filter="科技广告" aria-pressed="false">科技广告</button>
+    <button type="button" data-filter="病毒广告" aria-pressed="false">病毒广告</button>
+    <button type="button" data-filter="口播类" aria-pressed="false">口播类</button>
+    <button type="button" data-filter="产品短视频" aria-pressed="false">产品短视频</button>
+    <button type="button" data-filter="品牌广告" aria-pressed="false">品牌广告</button>
+    <button type="button" data-filter="进修项目" aria-pressed="false">进修项目</button>
+  </div>
   <div class="works">
-    <article class="work reveal" data-video="assets/rockwool.mp4" data-title="洛科威清远工厂企业宣传片" data-sub="洛科威 · 企业宣传片 · 3分钟 · 全程剪辑">
-      <div class="thumb"><img src="assets/cover-rockwool.jpg" alt="洛科威清远工厂企业宣传片" loading="lazy">
-        <div class="play"><div class="disc"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></div></div></div>
-      <div class="cap"><div class="cat">企业宣传片</div><div class="title">洛科威清远工厂</div><div class="sub">3分钟 · 全程剪辑</div></div>
-    </article>
-    <article class="work reveal" data-video="assets/beast.mp4" data-title="野兽派产品短视频" data-sub="野兽派 · 产品短视频 · 29秒 · 全程剪辑 · 共20条+">
-      <div class="thumb"><img src="assets/cover-beast.jpg" alt="野兽派产品短视频" loading="lazy">
-        <div class="play"><div class="disc"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></div></div></div>
-      <div class="cap"><div class="cat">产品短视频</div><div class="title">野兽派</div><div class="sub">29秒 · 全程剪辑 · 共20条+</div></div>
-    </article>
-    <article class="work reveal" data-video="assets/hansgrohe.mp4" data-title="汉斯格雅口播" data-sub="汉斯格雅 · 口播 · 31秒 · 全程剪辑 · 共100+">
-      <div class="thumb"><img src="assets/cover-hansgrohe.jpg" alt="汉斯格雅口播" loading="lazy">
-        <div class="play"><div class="disc"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></div></div></div>
-      <div class="cap"><div class="cat">口播</div><div class="title">汉斯格雅</div><div class="sub">31秒 · 全程剪辑 · 共100+</div></div>
-    </article>
-    <article class="work reveal" data-video="assets/jianghai.mp4" data-title="江淮汽车" data-sub="江淮 · 汽车广告 · 1分24秒 · 独立剪辑 · 进修项目">
-      <div class="thumb"><img src="assets/cover-jianghai.jpg" alt="江淮汽车广告" loading="lazy">
-        <div class="play"><div class="disc"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></div></div></div>
-      <div class="cap"><div class="cat">汽车广告</div><div class="title">江淮汽车</div><div class="sub">1分24秒 · 独立剪辑 · 进修项目</div></div>
-    </article>
-    <article class="work reveal" data-video="assets/didi.mp4" data-title="滴滴病毒广告" data-sub="滴滴 · 病毒广告 · 45秒 · 独立剪辑 · 进修项目">
-      <div class="thumb"><img src="assets/cover-didi.jpg" alt="滴滴病毒广告" loading="lazy">
-        <div class="play"><div class="disc"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></div></div></div>
-      <div class="cap"><div class="cat">病毒广告</div><div class="title">滴滴</div><div class="sub">45秒 · 独立剪辑 · 进修项目</div></div>
-    </article>
-    <article class="work reveal" data-video="assets/tank.mp4" data-title="傩舞坦克汽车" data-sub="长城坦克 · 汽车广告 · 1分44秒 · 独立剪辑">
-      <div class="thumb"><img src="assets/cover-tank.jpg" alt="傩舞坦克汽车" loading="lazy">
-        <div class="play"><div class="disc"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></div></div></div>
-      <div class="cap"><div class="cat">汽车广告</div><div class="title">傩舞坦克</div><div class="sub">1分44秒 · 独立剪辑</div></div>
-    </article>
+    <button type="button" class="work" data-category="汽车宣传片" data-training="false" data-video="assets/tank.mp4" data-title="傩戏坦克" data-sub="汽车宣传片 · 1分44秒 · 独立剪辑">
+      <span class="thumb"><img src="assets/cover-tank.jpg" alt="" loading="lazy">
+        <span class="play" aria-hidden="true"><span class="disc"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span></span></span>
+      <span class="cap"><span class="cat">汽车宣传片</span><span class="title">傩戏坦克</span><span class="sub">1分44秒 · 独立剪辑</span></span>
+    </button>
+    <button type="button" class="work" data-category="汽车宣传片" data-training="true" data-video="assets/vw.mp4" data-title="大众汽车｜剧情广告 TVC" data-sub="汽车宣传片 · 7分33秒 · 剧情广告 · TVC · 进修项目">
+      <span class="thumb"><img src="assets/cover-vw.jpg" alt="" loading="lazy">
+        <span class="play" aria-hidden="true"><span class="disc"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span></span></span>
+      <span class="cap"><span class="cat">汽车宣传片</span><span class="title">大众汽车｜剧情广告 TVC</span><span class="sub">7分33秒 · 剧情广告 · TVC · 进修项目</span></span>
+    </button>
+    <button type="button" class="work" data-category="汽车宣传片" data-training="true" data-video="assets/jianghai.mp4" data-title="江淮汽车 QX" data-sub="汽车宣传片 · 1分24秒 · 独立剪辑 · 进修项目">
+      <span class="thumb"><img src="assets/cover-jianghai.jpg" alt="" loading="lazy">
+        <span class="play" aria-hidden="true"><span class="disc"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span></span></span>
+      <span class="cap"><span class="cat">汽车宣传片</span><span class="title">江淮汽车 QX</span><span class="sub">1分24秒 · 独立剪辑 · 进修项目</span></span>
+    </button>
+    <button type="button" class="work" data-category="企业宣传片" data-training="false" data-video="assets/rockwool.mp4" data-title="洛科威清远工厂" data-sub="企业宣传片 · 3分01秒 · 全程剪辑">
+      <span class="thumb"><img src="assets/cover-rockwool.jpg" alt="" loading="lazy">
+        <span class="play" aria-hidden="true"><span class="disc"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span></span></span>
+      <span class="cap"><span class="cat">企业宣传片</span><span class="title">洛科威清远工厂</span><span class="sub">3分01秒 · 全程剪辑</span></span>
+    </button>
+    <button type="button" class="work" data-category="企业宣传片" data-training="true" data-video="assets/chatai.mp4" data-title="正大药业宣传片" data-sub="企业宣传片 · 2分21秒 · 进修项目">
+      <span class="thumb"><img src="assets/cover-chatai.jpg" alt="" loading="lazy">
+        <span class="play" aria-hidden="true"><span class="disc"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span></span></span>
+      <span class="cap"><span class="cat">企业宣传片</span><span class="title">正大药业宣传片</span><span class="sub">2分21秒 · 进修项目</span></span>
+    </button>
+    <button type="button" class="work" data-category="短剧" data-training="false" data-video="assets/ai-episode.mp4" data-title="AI 短剧｜单集作品" data-sub="短剧 · 1分03秒">
+      <span class="thumb"><img src="assets/cover-ai-episode.jpg" alt="" loading="lazy">
+        <span class="play" aria-hidden="true"><span class="disc"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span></span></span>
+      <span class="cap"><span class="cat">短剧</span><span class="title">AI 短剧｜单集作品</span><span class="sub">1分03秒</span></span>
+    </button>
+    <button type="button" class="work" data-category="科技广告" data-training="true" data-video="assets/tourbox.mp4" data-title="TourBox 科技广告" data-sub="科技广告 · 59秒 · 进修项目">
+      <span class="thumb"><img src="assets/cover-tourbox.jpg" alt="" loading="lazy">
+        <span class="play" aria-hidden="true"><span class="disc"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span></span></span>
+      <span class="cap"><span class="cat">科技广告</span><span class="title">TourBox 科技广告</span><span class="sub">59秒 · 进修项目</span></span>
+    </button>
+    <button type="button" class="work" data-category="病毒广告" data-training="true" data-video="assets/didi.mp4" data-title="滴滴" data-sub="病毒广告 · 45秒 · 独立剪辑 · 进修项目">
+      <span class="thumb"><img src="assets/cover-didi.jpg" alt="" loading="lazy">
+        <span class="play" aria-hidden="true"><span class="disc"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span></span></span>
+      <span class="cap"><span class="cat">病毒广告</span><span class="title">滴滴</span><span class="sub">45秒 · 独立剪辑 · 进修项目</span></span>
+    </button>
+    <button type="button" class="work" data-category="病毒广告" data-training="true" data-video="assets/mengniu.mp4" data-title="蒙牛优益C" data-sub="病毒广告 · 2分00秒 · 进修项目">
+      <span class="thumb"><img src="assets/cover-mengniu.jpg" alt="" loading="lazy">
+        <span class="play" aria-hidden="true"><span class="disc"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span></span></span>
+      <span class="cap"><span class="cat">病毒广告</span><span class="title">蒙牛优益C</span><span class="sub">2分00秒 · 进修项目</span></span>
+    </button>
+    <button type="button" class="work" data-category="口播类" data-training="false" data-video="assets/hansgrohe.mp4" data-title="汉斯格雅" data-sub="口播类 · 31秒 · 全程剪辑 · 共100+">
+      <span class="thumb"><img src="assets/cover-hansgrohe.jpg" alt="" loading="lazy">
+        <span class="play" aria-hidden="true"><span class="disc"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span></span></span>
+      <span class="cap"><span class="cat">口播类</span><span class="title">汉斯格雅</span><span class="sub">31秒 · 全程剪辑 · 共100+</span></span>
+    </button>
+    <button type="button" class="work" data-category="产品短视频" data-training="false" data-video="assets/rice-cooker.mp4" data-title="吉柏尼电饭煲" data-sub="产品短视频 · 1分24秒">
+      <span class="thumb"><img src="assets/cover-rice-cooker.jpg" alt="" loading="lazy">
+        <span class="play" aria-hidden="true"><span class="disc"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span></span></span>
+      <span class="cap"><span class="cat">产品短视频</span><span class="title">吉柏尼电饭煲</span><span class="sub">1分24秒</span></span>
+    </button>
+    <button type="button" class="work" data-category="产品短视频" data-training="false" data-video="assets/beast.mp4" data-title="野兽派" data-sub="产品短视频 · 29秒 · 全程剪辑 · 共20条+">
+      <span class="thumb"><img src="assets/cover-beast.jpg" alt="" loading="lazy">
+        <span class="play" aria-hidden="true"><span class="disc"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span></span></span>
+      <span class="cap"><span class="cat">产品短视频</span><span class="title">野兽派</span><span class="sub">29秒 · 全程剪辑 · 共20条+</span></span>
+    </button>
+    <button type="button" class="work" data-category="品牌广告" data-training="true" data-video="assets/perilla.mp4" data-title="紫苏水乳广告" data-sub="品牌广告 · 40秒 · 进修项目">
+      <span class="thumb"><img src="assets/cover-perilla.jpg" alt="" loading="lazy">
+        <span class="play" aria-hidden="true"><span class="disc"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span></span></span>
+      <span class="cap"><span class="cat">品牌广告</span><span class="title">紫苏水乳广告</span><span class="sub">40秒 · 进修项目</span></span>
+    </button>
+    <button type="button" class="work" data-category="品牌广告" data-training="true" data-video="assets/reblue.mp4" data-title="REBLUE 上海街拍广告" data-sub="品牌广告 · 41秒 · 进修项目">
+      <span class="thumb"><img src="assets/cover-reblue.jpg" alt="" loading="lazy">
+        <span class="play" aria-hidden="true"><span class="disc"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span></span></span>
+      <span class="cap"><span class="cat">品牌广告</span><span class="title">REBLUE 上海街拍广告</span><span class="sub">41秒 · 进修项目</span></span>
+    </button>
   </div>
   <p class="works-note reveal">以上仅为部分代表作品 · 更多项目案例欢迎联系索取</p>
 </section>
@@ -429,18 +491,13 @@ main,.nav,footer,section{position:relative;z-index:1}
   </div>
   <div class="about-grid">
     <div class="reveal">
-      <p class="quote">认真对待每一个项目，不忘探索新的技能，<br><strong>每一个片子都是自己的脸面！</strong></p>
-      <p class="bio">我是张旭（Cooper），1998 年生，坐标上海，商业广告与短视频剪辑师。从旅舍运营跨界自学剪辑，经广告公司实战打磨，再到封闭集训精进技术，始终用节奏驾驭观看，用情绪完成表达。目前开放全职机会、自由合作与项目合作。</p>
+      <p class="quote">持续学习新知识，<br><strong>研究剪辑技巧，并在创作中实践。</strong></p>
+      <p class="bio">我是张旭（Cooper），商业广告剪辑师。近三年广告公司剪辑经验，参与品牌广告与汽车宣传片的拍摄及剪辑。现以自由职业形式承接广告、短剧及宣传片剪辑，关注镜头组织、叙事结构与剪辑节奏，也在个人 Vlog 中持续练习。</p>
       <div class="tags">
         <span>汽车广告</span><span>病毒广告</span><span>企业宣传片</span><span>短剧 / AI短剧</span><span>短视频</span>
       </div>
     </div>
     <div class="reveal">
-      <div class="stats">
-        <div><b>5<span style="font-size:.5em">年</span></b><i>从业年限</i></div>
-        <div><b>10+</b><i>完成项目</i></div>
-        <div><b>100+</b><i>独立剪辑视频</i></div>
-      </div>
       <div class="tools">
         <h4>使用软件 / TOOLS</h4>
         <p>Premiere Pro · Final Cut Pro · 剪映</p>
@@ -455,39 +512,15 @@ main,.nav,footer,section{position:relative;z-index:1}
     <span class="no">03</span><h2>简历</h2><span class="en">EXPERIENCE</span>
   </div>
   <div class="timeline">
-    <div class="t-item reveal">
-      <div class="when">至今</div>
-      <h3>自由职业 · 剪辑师</h3>
-      <div class="role">兼职承接各类项目</div>
-      <ul>
-        <li>2026年6月—9月在北京映美剪辑机构接受三个月封闭培训，主要进行各种 TVC、影视、广告宣传片的学习，精进剪辑技术。</li>
-      </ul>
-    </div>
-    <div class="t-item reveal">
-      <div class="when">2022.06 — 2024.04</div>
-      <h3>上海瑞和广告公司</h3>
-      <div class="role">剪辑师</div>
-      <ul>
-        <li>参与野兽派、汉斯格雅、梦洁家纺、加拿大鹅、汽车宣传片项目的拍摄及剪辑工作。</li>
-      </ul>
-    </div>
-    <div class="t-item reveal">
-      <div class="when">2018.12 — 2020.10</div>
-      <h3>上海蓝山国际青年旅舍</h3>
-      <div class="role">店长助理</div>
-      <ul>
-        <li>协助店长进行当月报表的数据统计与报表制作。</li>
-        <li>有百人外国团队接待经验，从前期邮件沟通到最后办理入住。</li>
-        <li>与 booking、携程、agoda 等网站的业务经理接触了解，并积极配合各个平台经理，提高了各个平台的用户转换率，增加了营收。</li>
-        <li>积极主动接受了领导安排，一般第一时间响应，调往各个店面支援，主要接待国际游客为主要工作。</li>
-        <li>在此期间体会到剪辑视频的魅力，从而自学剪辑软件，研究剪辑思维。</li>
-      </ul>
-    </div>
+    <div class="t-item reveal"><div class="when">离职后</div><h3>自由职业剪辑师</h3><ul><li>承接 AI 短剧、汽车广告及宣传片等剪辑项目。</li></ul></div>
+    <div class="t-item reveal"><div class="when">2026.06 — 2026.09</div><h3>北京映美剪辑机构 · 专业进修</h3><ul><li>完成三个月封闭式进修，练习汽车广告、剧情广告、病毒广告、TVC、科技广告及中剧剧情影视剪辑，重点训练剪辑思维、叙事结构与节奏设计。</li></ul></div>
+    <div class="t-item reveal"><div class="when">2022.06 — 2025.04</div><h3>上海瑞和广告公司 · 剪辑师</h3><ul><li>参与品牌广告与宣传片的拍摄及剪辑。代表项目包括野兽派、汉斯格雅、梦洁家纺、加拿大鹅及汽车宣传片。</li></ul></div>
+    <div class="t-item reveal"><div class="when">2018.12 — 2020.10</div><h3>上海蓝山国际青年旅舍 · 店长助理</h3><ul><li>具备英语邮件及现场沟通能力，参与百人规模外宾团队接待，跟进入住安排。协助制作月度运营报表，对接线上预订平台。</li></ul></div>
   </div>
   <div class="edu reveal">
-    <b>学历</b>　山东工业技师学院 · 航空服务专业 · 大专
+    <b>学历</b>　2015 — 2018.07 · 山东工业技师学院 · 航空服务专业 · 大专
   </div>
-  <button class="dl-btn reveal" id="dlResume">下载简历 · PDF</button>
+  <a class="dl-btn reveal" href="assets/zhangxu-resume.pdf" download>下载简历 · PDF</a>
 </section>
 
 <!-- 联系 -->
@@ -558,11 +591,23 @@ main,.nav,footer,section{position:relative;z-index:1}
       openModal(card.getAttribute("data-video"), card.getAttribute("data-title"), card.getAttribute("data-sub"));
     });
   });
+  document.querySelectorAll("[data-filter]").forEach(function(button){
+    button.addEventListener("click", function(){
+      var filter = button.dataset.filter;
+      document.querySelectorAll("[data-filter]").forEach(function(other){
+        other.setAttribute("aria-pressed", String(other === button));
+      });
+      document.querySelectorAll(".work").forEach(function(card){
+        card.hidden = !(filter === "全部" || card.dataset.category === filter ||
+          (filter === "进修项目" && card.dataset.training === "true"));
+      });
+    });
+  });
   /* PLAY SHOWREEL */
   var srBtn = document.getElementById("showreelBtn");
   if(srBtn){
     srBtn.addEventListener("click", function(){
-      openModal("assets/tank.mp4", "SHOWREEL · 傩舞坦克汽车", "长城坦克 · 汽车广告 · 1分44秒 · 独立剪辑");
+      openModal("assets/tank.mp4", "SHOWREEL · 傩戏坦克", "长城坦克 · 汽车宣传片 · 1分44秒 · 独立剪辑");
     });
   }
   mClose.addEventListener("click", closeModal);
@@ -592,10 +637,6 @@ main,.nav,footer,section{position:relative;z-index:1}
   /* 跑马灯：复制一份内容实现无缝循环 */
   var mq = document.getElementById("marquee");
   if(mq){ mq.innerHTML += mq.innerHTML; }
-
-  /* 下载简历：打印为 PDF */
-  var dlBtn = document.getElementById("dlResume");
-  if(dlBtn){ dlBtn.addEventListener("click", function(){ window.print(); }); }
 
   /* 滚动淡入 */
   var io = new IntersectionObserver(function(entries){
